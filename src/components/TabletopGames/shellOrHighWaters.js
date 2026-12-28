@@ -4,6 +4,7 @@ const preview = (filename) => `${process.env.PUBLIC_URL}/assets/tabletop-games/S
 
 export const shellMaterials = {
   rulebook: {
+    id: 'shell-rulebook',
     title: 'Rulebook',
     original: asset('Shell-or-High-Water-Rules-Booklet (1).pdf'),
     pages: [
@@ -28,6 +29,7 @@ const shellOrHighWaters = {
   language: 'en',
   type: 'boardgame',
   role: 'Design Lead',
+  materials: shellMaterials,
   coverTitle: 'Shell or High Waters',
   coverSubtitle: 'Boardgame',
   thumbnailPath: shellMaterials.photos[0].src,

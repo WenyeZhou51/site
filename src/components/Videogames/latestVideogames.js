@@ -1,5 +1,16 @@
+const footprintsDescription = 'This is a deduction game I made where the player arrives at the manor and must deduce what has happened purely by inspecting the footprints on the ground, piecing together the truth by examining shoe type, footprint content, and depth.';
+
 // Shared by the collection and detail pages so previews and downloads stay in sync.
 const latestVideogames = [
+  {
+    id: 'FOOTPRINTS',
+    name: 'FOOTPRINTS',
+    type: 'videogame',
+    description: footprintsDescription,
+    longDescription: footprintsDescription,
+    videoUrl: 'https://www.youtube.com/embed/NzoC2AV1v5E',
+    downloadZipUrl: process.env.PUBLIC_URL + '/assets/videogames/Footprints/Footprints.zip'
+  },
   {
     id: 'DISPLACE',
     name: 'DISPLACE',

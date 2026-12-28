@@ -5,6 +5,7 @@ import GamePreview from '../Games/GamePreview';
 import ProjectRole from '../Games/ProjectRole';
 import { ExploreLink } from '../Games/ExploreTransition';
 import shellOrHighWaters from './shellOrHighWaters';
+import socialDeduction from './socialDeduction';
 
 const TabletopGames = () => {
   // Games collection
@@ -21,13 +22,8 @@ const TabletopGames = () => {
       thumbnailPath: process.env.PUBLIC_URL + '/assets/tabletop-games/雾海/thumbnail.png',
       description: 'A Live Action Role Playing game scenario I wrote for 5 players. Set in a mysterious fog-covered sea environment. Complete with character scripts and evidence cards.'
     },
-    {
-      id: 'Arcana',
-      name: 'Arcana',
-      thumbnailPath: process.env.PUBLIC_URL + '/assets/tabletop-games/Arcana/10x7 world deck market.png',
-      description: 'Arcana is a 2-4 player deck building game where players start from a set of basic cards and modify their deck to generate gold, slay monsters, and attain the arcane truth of the universe. The game format is similar to Dominion and Ascension.'
-    },
     shellOrHighWaters,
+    socialDeduction,
     {
       id: 'red-campaign',
       name: 'Red, Call of Cthulhu custom scenario',

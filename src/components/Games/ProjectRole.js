@@ -4,7 +4,7 @@ import './ProjectRole.css';
 export default function ProjectRole({ gameId, role }) {
   const noteRef = useRef(null);
   const roleLabel = role || (gameId === 'CAPACITOR' || gameId === 'MINUTE-MARK' ? 'Design Lead' : 'Solo Dev');
-  const isDesignLead = roleLabel === 'Design Lead';
+  const isDesignLead = roleLabel === 'Design Lead' || roleLabel === 'Lead Designer';
 
   useEffect(() => {
     const note = noteRef.current;

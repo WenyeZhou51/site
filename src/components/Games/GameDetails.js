@@ -8,8 +8,9 @@ import ProjectRole from './ProjectRole';
 import StableGameVideo from './StableGameVideo';
 import latestVideogames from '../Videogames/latestVideogames';
 import shellOrHighWaters from '../TabletopGames/shellOrHighWaters';
+import socialDeduction from '../TabletopGames/socialDeduction';
 import GamePreview from './GamePreview';
-import ShellProjectFiles from '../TabletopGames/ShellProjectFiles';
+import TabletopProjectFiles from '../TabletopGames/TabletopProjectFiles';
 
 function GameDetails() {
   const { gameId } = useParams();
@@ -19,8 +20,9 @@ function GameDetails() {
   const [selectedConceptArt, setSelectedConceptArt] = useState(0);
 
   useEffect(() => {
-    if (gameId === shellOrHighWaters.id) {
-      setGameDetails(shellOrHighWaters);
+    const boardgame = [shellOrHighWaters, socialDeduction].find(game => game.id === gameId);
+    if (boardgame) {
+      setGameDetails(boardgame);
       setSelectedFile(null);
       return;
     }
@@ -366,7 +368,7 @@ function GameDetails() {
   }
 
   return (
-    <div className="game-details-container">
+    <div className="game-details-container" data-game={gameDetails.id}>
       <div className="game-details-header">
         <Link to={gameDetails.type === 'videogame' ? "/code-projects" : "/tabletop-games"} className="back-link">
           ← Back to {gameDetails.type === 'videogame' ? "Videogames" : "Tabletop Games"}
@@ -417,7 +419,16 @@ function GameDetails() {
           <p className="game-long-description">{gameDetails.longDescription}</p>
         </div>}
 
-        {gameDetails.id === shellOrHighWaters.id && <ShellProjectFiles />}
+        {gameDetails.materials && <TabletopProjectFiles key={gameDetails.id} materials={gameDetails.materials} />}
+
+        {gameDetails.commentary && (
+          <div className="developer-commentary-section">
+            <h3 className="game-subtitle">Designer Commentary</h3>
+            <SpoilerReveal key={gameDetails.id}>
+              {gameDetails.commentary.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </SpoilerReveal>
+          </div>
+        )}
 
         {gameDetails.id === 'CAPACITOR' && (
           <div className="game-design-notes-section">

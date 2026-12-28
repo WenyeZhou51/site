@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
-import { shellMaterials } from './shellOrHighWaters';
 import './ShellProjectFiles.css';
 
-export default function ShellProjectFiles() {
+export default function TabletopProjectFiles({ materials }) {
   const [selectedFile, setSelectedFile] = useState(null);
   const [photoIndex, setPhotoIndex] = useState(0);
-  const { rulebook, components, photos } = shellMaterials;
+  const { rulebook, components, photos } = materials;
 
   return <>
-    <section className="game-rules-section" id="shell-rulebook">
+    <section className="game-rules-section" id={rulebook.id}>
       <h3 className="game-subtitle">Game Rules</h3>
       <div className="protected-pdf-viewer shell-document-preview" role="region" aria-label="Rulebook preview" tabIndex={0}>
         {rulebook.pages.map((page, index) => <img key={page.src} src={page.src}
@@ -36,7 +35,8 @@ export default function ShellProjectFiles() {
       {selectedFile && <div className="shell-material-preview">
         <h3 className="game-subtitle">Preview</h3>
         <div key={selectedFile.original} className="protected-pdf-viewer shell-document-preview" role="region" aria-label={selectedFile.title + ' preview'} tabIndex={0}>
-          <img key={selectedFile.src} src={selectedFile.src} alt={selectedFile.caption} width={selectedFile.width} height={selectedFile.height} />
+          {(selectedFile.pages || [selectedFile]).map(page => <img key={page.src} src={page.src}
+            alt={page.caption} width={page.width} height={page.height} loading="lazy" />)}
         </div>
         <div className="rules-actions">
           <a href={selectedFile.original} className="btn-game" target="_blank" rel="noopener noreferrer">View File</a>
@@ -45,7 +45,7 @@ export default function ShellProjectFiles() {
       </div>}
     </section>
 
-    <section className="game-preview-section shell-gameplay-photos">
+    {photos && <section className="game-preview-section shell-gameplay-photos">
       <h3 className="game-subtitle">Gameplay Photos</h3>
       <div className="concept-art-gallery">
         <img className="concept-art-featured-image" src={photos[photoIndex].src} alt={photos[photoIndex].caption}
@@ -58,6 +58,6 @@ export default function ShellProjectFiles() {
           </button>)}
         </div>
       </div>
-    </section>
+    </section>}
   </>;
 }
