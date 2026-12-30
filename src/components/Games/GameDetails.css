@@ -165,10 +165,12 @@
   object-fit: cover;
 }
 
+[data-game="DEUS-EX-VENDINA"] .game-main-image,
 [data-game="SOCIAL-DEDUCTION"] .game-main-image {
   max-height: none;
 }
 
+[data-game="DEUS-EX-VENDINA"] .game-cover-image,
 [data-game="SOCIAL-DEDUCTION"] .game-cover-image {
   height: auto;
   border: 0;

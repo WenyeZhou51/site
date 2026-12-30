@@ -6,10 +6,11 @@ import ProtectedPdfViewer from '../ProtectedPdfViewer/ProtectedPdfViewer';
 import GameAction, { getGameAction } from './GameAction';
 import ProjectRole from './ProjectRole';
 import StableGameVideo from './StableGameVideo';
-import latestVideogames from '../Videogames/latestVideogames';
+import latestVideogames, { deusExVendina } from '../Videogames/latestVideogames';
 import shellOrHighWaters from '../TabletopGames/shellOrHighWaters';
 import socialDeduction from '../TabletopGames/socialDeduction';
 import GamePreview from './GamePreview';
+import DesignDocuments from './DesignDocuments';
 import TabletopProjectFiles from '../TabletopGames/TabletopProjectFiles';
 
 function GameDetails() {
@@ -26,7 +27,7 @@ function GameDetails() {
       setSelectedFile(null);
       return;
     }
-    const latestGame = latestVideogames.find((game) => game.id === gameId);
+    const latestGame = [...latestVideogames, deusExVendina].find((game) => game.id === gameId);
     if (latestGame) {
       setGameDetails(latestGame);
       setSelectedFile(null);
@@ -545,6 +546,8 @@ function GameDetails() {
             </div>
           </div>
         )}
+
+        {gameDetails.designFiles && <DesignDocuments files={gameDetails.designFiles} />}
 
         {gameDetails.rules && (
           <div className="game-rules-section">

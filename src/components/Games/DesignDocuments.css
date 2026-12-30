@@ -1,0 +1,47 @@
+.design-documents .rules-actions {
+  flex-wrap: wrap;
+}
+
+.design-documents {
+  scroll-margin-top: 125px;
+}
+
+.design-documents .btn-game {
+  margin-top: 0;
+  max-width: 100%;
+}
+
+.document-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  justify-content: space-between;
+}
+
+.design-documents button {
+  font: inherit;
+  color: #222;
+  background: #fff;
+  border: 1px solid #222;
+  box-shadow: none;
+  padding: 6px 12px;
+  margin: 0;
+}
+
+.design-documents button:hover {
+  background: #e6edf6;
+}
+
+.design-documents .design-pages {
+  margin-top: 0;
+  overflow: auto;
+  height: clamp(360px, 62vh, 600px);
+  border: 2px solid #222;
+}
+
+.design-pages.enlarged img {
+  width: 1150px;
+  max-width: none;
+}

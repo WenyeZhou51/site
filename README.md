@@ -15,7 +15,7 @@ Existing browser routes remain compatible, including `/code-projects`, `/random-
 
 The live website is https://wenyezhou51.github.io/site/. Commit and push source changes on `fix-main`, then run `npm run deploy` to build and publish to the existing `gh-pages` branch. GitHub Pages serves that branch's root. `public/404.html` restores direct links to React routes.
 
-Ariadne exceeds GitHub's individual Git file limit, so its ZIP is hosted on the `game-downloads` release in `WenyeZhou51/site`. A local copy is retained in the ignored `downloads/` folder. Keep its release asset URL in `latestVideogames.js` when rebuilding the site.
+The Ariadne and Deus ex Vendina ZIPs exceed GitHub's individual Git file limit. Both are hosted on the `game-downloads` release in `WenyeZhou51/site`, with local copies in the ignored `downloads/` folder. Keep their release asset URLs in `latestVideogames.js` when rebuilding the site.
 
 ## Getting Started with Create React App
 

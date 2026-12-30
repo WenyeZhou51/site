@@ -4,7 +4,7 @@ import './Videogames.css';
 import GamePreview from '../Games/GamePreview';
 import GameAction from '../Games/GameAction';
 import ProjectRole from '../Games/ProjectRole';
-import latestVideogames from './latestVideogames';
+import latestVideogames, { deusExVendina } from './latestVideogames';
 
 const Videogames = () => {
   // Videogames collection
@@ -46,7 +46,8 @@ const Videogames = () => {
       description: 'Play as the Seapunk — a coastal punk who drowns enemies, entwines cards into powerful Blobs, and grows their strength over time. Features unique Drown, Entwine, and Grow mechanics, 60+ cards, 3 relics, and co-op multiplayer cards.',
       playableLink: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3748204457',
       thumbnailPath: process.env.PUBLIC_URL + '/assets/videogames/Seapunk Mod/placeholder.png'
-    }
+    },
+    deusExVendina
   ];
 
   return (
